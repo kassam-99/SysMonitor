@@ -1,0 +1,6 @@
+# Core runtime dependency
+psutil>=5.9
+
+# Optional: enables the polished rich Layout/Table dashboard UI.
+# dashboard.py falls back to plain ANSI output if rich is not installed.
+rich>=13.0

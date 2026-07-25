@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysmonitor"
+version = "1.0.0"
+description = "psutil-based system monitor (CPU, memory, disk, network, temps, battery, users) with a live rich CLI dashboard and JSON export."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Kassam Dakhlalah" }]
+keywords = ["system", "monitor", "psutil", "metrics", "cli", "dashboard"]
+dependencies = ["psutil>=5.9"]
+
+[project.optional-dependencies]
+ui = ["rich>=13.0"]
+dev = ["pytest>=7.0", "rich>=13.0"]
+
+[project.scripts]
+sysmonitor = "dashboard:main"
+
+[tool.setuptools]
+py-modules = ["SysMonitor", "server_logs", "dashboard"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
