@@ -39,6 +39,28 @@ flowchart TD
 - EOF / pipe safe: `python3 dashboard.py < /dev/null` renders one snapshot and
   exits promptly; Ctrl-C always exits 0.
 
+## Hardware it reads
+
+No extra hardware is needed. SysMonitor shows what the machine reports about itself, and leaves out what it does not have.
+
+![Hardware parts and the psutil calls that read them](docs/hardware_map.png)
+
+### Parts
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/components/cpu.jpg" width="250" alt="Desktop CPU (AMD Ryzen 7 3700X)"><br><b>CPU</b><br>Load, frequency, temperature</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/ram.jpg" width="250" alt="DDR4 RAM module"><br><b>RAM</b><br>Memory and swap use</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/ssd.jpg" width="250" alt="NVMe SSD, M.2 2280"><br><b>NVMe SSD</b><br>Space on one mount point</td>
+  </tr>
+</table>
+
+The photos show the type of part, not this exact build. Credits: [docs/CREDITS.md](docs/CREDITS.md).
+
+### Schematic
+
+![Where the readings come from in a typical laptop](docs/schematic_sensors.svg)
+
 ## Quickstart
 
 ```bash
@@ -140,6 +162,7 @@ SysMonitor/
 ├── requirements.txt     # psutil (required), rich (optional)
 ├── pyproject.toml       # packaging metadata + console entry point
 ├── LICENSE              # MIT
+├── docs/                # hardware picture, schematic, part photos
 ├── docs/screenshots/    # dashboard captures for the README
 ├── reports/             # JSON snapshots written by the menu / demo (generated)
 └── Core_Server_Logs/    # per-sensor log files (generated)
